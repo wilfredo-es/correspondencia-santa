@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --blanco-nieve: #ffffff;
+  --fondo-nieve: #f8faf9;
+  --rojo-navidad: #9b1c24;
+  --rojo-oscuro: #7a141b;
+  --verde-pino: #164e36;
+  --dorado: #b8860b;
+  --dorado-suave: #d4a348;
+  --texto-principal: #1f2421;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fondo-nieve);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.font-serif-postal {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, Cambria, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.font-festiva-firma {
+  font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", "Apple Chancery", cursive;
+  font-style: italic;
+}
+
+.font-manuscrita {
+  font-family: "Segoe Script", "Lucida Handwriting", "Brush Script MT", "Apple Chancery", "Palatino Linotype", Georgia, cursive;
+}
+
+/* Borde tipo sello postal con perforado clásico alrededor de la postal */
+.borde-sello-postal {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 0 50%, #e6f0ec 5px, transparent 5.5px),
+    radial-gradient(circle at 100% 50%, #e6f0ec 5px, transparent 5.5px),
+    radial-gradient(circle at 50% 0, #e6f0ec 5px, transparent 5.5px),
+    radial-gradient(circle at 50% 100%, #e6f0ec 5px, transparent 5.5px);
+  background-size: 100% 18px, 100% 18px, 18px 100%, 18px 100%;
+  background-position: left top, right top, left top, left bottom;
+  background-repeat: repeat-y, repeat-y, repeat-x, repeat-x;
+  padding: 14px;
+  filter: drop-shadow(0 10px 20px rgba(22, 78, 54, 0.16));
+}
+
+/* Borde clásico de correo aéreo navideño: rojo navideño, blanco nieve y verde pino */
+.borde-correo-navidad {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9b1c24 0px,
+    #9b1c24 12px,
+    #ffffff 12px,
+    #ffffff 20px,
+    #164e36 20px,
+    #164e36 32px,
+    #ffffff 32px,
+    #ffffff 40px
+  );
+}
+
+@keyframes destelloLuz {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes titilarEstrella {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+@keyframes caidaNieve {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.luz-brillante {
+  animation: destelloLuz 3.2s ease-in-out infinite;
+}
+
+.luz-brillante-lenta {
+  animation: destelloLuz 4.6s ease-in-out infinite;
+}
+
+.estrella-animada {
+  animation: titilarEstrella 3.8s ease-in-out infinite;
+}
+
+.copo-nieve {
+  animation-name: caidaNieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes aparecerSeccion {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.transicion-seccion {
+  animation: aparecerSeccion 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-animado {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-animado:not(:disabled):hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.btn-animado:not(:disabled):active {
+  transform: translateY(0) scale(0.985);
+}
+
+@keyframes ondularAurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(18px, -6px, 0) scaleY(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes vueloTrineo {
+  0% {
+    transform: translate3d(-18vw, 14px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(42vw, -12px, 0) rotate(-1deg);
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(112vw, -28px, 0) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+.aurora-boreal {
+  animation: ondularAurora 9s ease-in-out infinite;
+}
+
+.trineo-vuelo {
+  animation: vueloTrineo 26s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luz-brillante,
+  .luz-brillante-lenta,
+  .estrella-animada,
+  .copo-nieve,
+  .transicion-seccion,
+  .aurora-boreal,
+  .trineo-vuelo {
+    animation: none;
+  }
+
+  .btn-animado,
+  .btn-animado:not(:disabled):hover,
+  .btn-animado:not(:disabled):active {
+    transition: none;
+    transform: none;
+  }
 }
